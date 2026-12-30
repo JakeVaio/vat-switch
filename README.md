@@ -20,7 +20,7 @@ Paste this into Claude Code, Cursor, Codex or similar:
 Add a VAT switch to this storefront using the @jakevaio/vat-switch package.
 
 1. Install it with this project's package manager:
-     npm install github:JakeVaio/vat-switch#v0.1.0
+     npm install github:JakeVaio/vat-switch
    npm 12 and later block GitHub packages by default. If npm refuses, add the
    line allow-git=root to .npmrc in the project root and try again. Tell me if
    you did this.
@@ -52,7 +52,7 @@ Finish by listing the files you changed and any price you left alone, and why.
 ## Install by hand
 
 ```bash
-npm install github:JakeVaio/vat-switch#v0.1.0
+npm install github:JakeVaio/vat-switch
 ```
 
 npm 12 and later block packages from GitHub unless your project allows them. If you see that error, add `allow-git=root` to your project's `.npmrc`.
