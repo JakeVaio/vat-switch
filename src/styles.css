@@ -1,0 +1,85 @@
+/* Optional. Override the variables, or skip this file and style the classes. */
+.vat-switch {
+  --vat-switch-on: #1f6f54;
+  --vat-switch-off: #767676;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.vat-switch:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+.vat-switch__track {
+  flex: none;
+  width: 2.5rem;
+  height: 1.5rem;
+  padding: 0.1875rem;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--vat-switch-off);
+  transition: background-color 150ms;
+}
+
+.vat-switch__thumb {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 150ms;
+}
+
+.vat-switch[aria-checked="true"] .vat-switch__track {
+  background: var(--vat-switch-on);
+}
+
+.vat-switch[aria-checked="true"] .vat-switch__thumb {
+  transform: translateX(1rem);
+}
+
+.vat-price__amount {
+  font-variant-numeric: tabular-nums;
+}
+
+.vat-price__was,
+.vat-price__label {
+  font-size: 0.875em;
+  opacity: 0.75;
+}
+
+.vat-price__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .vat-switch__track {
+    border: 1px solid ButtonText;
+  }
+  .vat-switch__thumb {
+    background: ButtonText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vat-switch__track,
+  .vat-switch__thumb {
+    transition: none;
+  }
+}
