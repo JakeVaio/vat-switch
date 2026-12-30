@@ -4,13 +4,22 @@ A switch that shows every price on your shop with or without VAT, for React and 
 
 ![The same shop with VAT on and off. Every price changes and the total to pay stays the same.](docs/vat-switch.png)
 
+## Which one do I need?
+
+| Your store | Use |
+| --- | --- |
+| Is a **headless** site built with React, such as Next.js or Hydrogen. It has its own code and hosting | **This one** |
+| Runs on a **Shopify theme**, such as Dawn or Horizon, or one from the Theme Store. You edit it under Online Store, Themes | [shopify-theme-vat-switch](https://github.com/JakeVaio/shopify-theme-vat-switch) |
+
+Not sure? If you change how your shop looks with **Customize** in the Shopify admin, you have a theme and need the other one. In code, this one is for projects with `react` in `package.json`.
+
+## What it does
+
 - **Exact sums.** Works in whole pence, never floats. VAT is always the total minus the ex-VAT price, so the rows add up.
 - **Made for Shopify carts.** Reads a Storefront API cart, trusts Shopify's total, and handles line discounts, order discounts and mixed VAT rates.
 - **Trade pricing.** Rounds percentage discounts per unit, the way Shopify does.
 - **No flash of the wrong price** when you read the cookie on the server.
 - **No dependencies.** Any currency, any rate.
-
-It is for headless storefronts built with React. It does not work in a Shopify Liquid theme.
 
 ## Install with your coding agent
 
@@ -19,30 +28,33 @@ Paste this into Claude Code, Cursor, Codex or similar:
 ```text
 Add a VAT switch to this storefront using the @jakevaio/vat-switch package.
 
-1. Install it with this project's package manager:
+1. Check this project uses React: look for react in package.json. If it is a
+   Shopify theme instead, with a layout/theme.liquid file, stop and tell me to
+   use https://github.com/JakeVaio/shopify-theme-vat-switch
+2. Install it with this project's package manager:
      npm install github:JakeVaio/vat-switch
    npm 12 and later block GitHub packages by default. If npm refuses, add the
    line allow-git=root to .npmrc in the project root and try again. Tell me if
    you did this.
-2. Read node_modules/@jakevaio/vat-switch/README.md before writing any code.
-3. Find out, from the code or by asking me:
+3. Read node_modules/@jakevaio/vat-switch/README.md before writing any code.
+4. Find out, from the code or by asking me:
    - Do the prices from the API already include VAT? In Shopify this is the
      "Include sales tax in product price and shipping rate"
      setting, under Taxes and duties.
    - Which VAT rate applies, and are any products zero-rated or reduced-rate?
-4. Wrap the app in VatProvider in the root layout. If the layout is already
+5. Wrap the app in VatProvider in the root layout. If the layout is already
    rendered per request, read the cookie on the server and pass initialMode.
    If pages are static, leave initialMode out, so they stay static.
-5. Put VatSwitch in the header, and in the mobile menu if there is one. Use
+6. Put VatSwitch in the header, and in the mobile menu if there is one. Use
    this project's own switch component with useVat() if it has one. Otherwise
    import @jakevaio/vat-switch/styles.css once.
-6. Find every place that shows a price: product cards, product pages, search
+7. Find every place that shows a price: product cards, product pages, search
    results, basket lines, basket summary. Replace the formatting with Price,
    usePrice or useCartSummary. Pass amounts as the original decimal strings.
    Never do VAT sums by hand.
-7. Leave structured data (JSON-LD), feeds, analytics and anything sent to
+8. Leave structured data (JSON-LD), feeds, analytics and anything sent to
    checkout on the original prices. Only what the visitor sees should change.
-8. Check it: run the type check, linter and tests. Then run the app, flip the
+9. Check it: run the type check, linter and tests. Then run the app, flip the
    switch, and confirm that prices change on each of those pages, that the
    choice survives a reload, and that the total to pay does not change.
 
